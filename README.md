@@ -1,104 +1,49 @@
-# Spot Finder
+# Spot Finder — Smart Parking Solution
 
-Our goal is to make parking more accessible, convenient, and sustainable for everyone. Spot Finder aims to solve the problem of underutilized parking lots by providing data-driven solutions. Spot Finder will help individuals and businesses optimize their parking spaces, reducing congestion and increasing efficiency.
+Computer-vision detection of available parking spots with a dashboard and booking interface, aimed at making parking more accessible, convenient, and sustainable.
 
-## Project Overview
+## Problem
+Drivers circle lots looking for a space while other lots sit underutilized. That wastes time and fuel and adds congestion. Spot Finder uses camera-based detection to show which spots are actually free, in real time, so drivers and lot operators can act on live data instead of guessing.
 
-Spot Finder is a comprehensive solution that integrates computer vision and machine learning to detect empty parking spots and provide real-time updates to users. Our system includes both a server and frontend application to deliver a seamless user experience.
+## Data
+Parking-lot imagery/video processed by the detection pipeline. The repository includes a YOLOv8 model (`yolov8s.pt`), setup guides (`SpotFinder_Project_Setup_Guide.pdf`, including a CPU variant), and demo images for detection, dashboard, and mobile views under `src/images/`.
 
-### Key Features
-- **Real-time Parking Detection**: Utilizing advanced computer vision techniques to identify available parking spots.
-- **User-Friendly Dashboard**: Visual representation of parking data for easy understanding and decision-making.
-- **Interactive Mobile App**: Allows users to find and book parking spots quickly and efficiently.
+## Approach
+- **Detection:** YOLOv8 (Ultralytics, PyTorch) with OpenCV identifies vehicles and empty spots in lot imagery.
+- **Backend:** Python/Flask server (`server/`) serving parking availability.
+- **Frontend:** React + TypeScript (Next.js), Redux, and Material-UI dashboard showing spot availability, duration, fare, and parking patterns; a mobile-style interface lets users select and book a spot.
+- **Deployment:** Web app deployed on Vercel; Docker support included.
 
-## Visual Demonstrations
+![Real-time parking detection](src/images/real_time.png)
+![User dashboard](src/images/dashboard.png)
+![Mobile app interface](src/images/app_frontend.png)
 
-### Real-time Parking Detection
-![Real-time Parking Detection](src/images/real_time.png)
-Our system accurately detects empty parking spots and highlights them for easy identification.
+Live demo: https://spot-find.vercel.app
 
-### User Dashboard
-![User Dashboard](src/images/dashboard.png)
-The dashboard provides a comprehensive overview of parking data including duration, fare, and parking patterns.
+## Results
+Working end-to-end prototype: real-time spot detection highlighted on lot imagery, a dashboard view of parking data, and a booking flow in the web/mobile interface, deployed publicly on Vercel. Detection accuracy metrics (precision/recall on a labelled lot dataset) are not yet recorded in the repository and should be added before making quantitative claims.
 
-### Mobile App Interface
-![Mobile App Interface](src/images/app_frontend.png)
-- Our mobile app offers a user-friendly interface to find and book parking spots.
-- Users can select available parking spots and confirm their booking through the app.
+## Tech stack
+Python · PyTorch · Ultralytics YOLOv8 · OpenCV · Flask · React · TypeScript · Next.js · Redux · Material-UI · Docker · Vercel
 
-### Technologies Used
-- Python
-- Flask
-- TensorFlow
-- OpenCV
-- React
-- Redux
-- Material-UI
-- React Native
-
-### Tech Stack
-
-- `React` (Typescript): A popular Javascript library for building user interfaces.
-- `Next.js` (A react framework for server-side rendering and generating static websites.)
-- `node.js` (version 18+ required JavaScript runtime for server-side development [node.js](https://nodejs.org/en))
-- `yarn/npm` (Package manager to handle dependencies)
-
-## Getting Started
-
-### Prerequisites
-
-Ensure you have the following installed on your development environment:
-
-- Node.js (version 18 or above)
-- `yarn` or `npm` package manager
-
-### Installation
-
-Clone the repository and install the dependencies:
-
+## How to run
+Prerequisites: Node.js 18+, yarn or npm. Python dependencies are in `requirements.txt`.
 ```bash
-> git clone https://github.com/amainnain122/spot-finder.git
-> cd spot-finder
-> cd client # where the fontend project is located
-> yarn install # install packages
+git clone https://github.com/amannain122/spot-finder.git
+cd spot-finder/client
+yarn install
+yarn dev
+```
+Or with Docker:
+```bash
+docker build -t spot-finder-app:1.0 .
+docker run -d -p 3001:3001 --name spot-finder spot-finder-app:1.0
 ```
 
-### Running the Application Locally
+## Future work
+- Publish detection metrics on a labelled parking dataset and add per-spot occupancy tracking over time.
+- Add lot-operator analytics: peak hours, turnover, and pricing recommendations from occupancy patterns.
+- Connect live camera streams and push notifications when a booked spot frees up.
 
-Start the local development server
-
-```bash
-> yarn dev # run the app
-```
-
-## Running the Application via Docker
-
-```bash
-> bash run.sh # or
-> docker build -t spot-finder-app:1.0 . # buld app
-> docker image ls # list images
-> docker run -d -p 3001:3001 --name spot-finder spot-finder-app:1.0
-> docker image prune -a --filter "until=24h" -f # clear images
-```
-
-## Project Folder Structure
-
-```bash
-├── public
-├── src
-   ├── app <- All the pages and app config
-   ├── assets <- Images, Fonts used in the project
-   ├── atoms <- reusable UI
-   ├── compponent <- Reusable components
-   ├── components <- Reusable components from shadcn UI
-   ├── data <- mock or dummy data
-   ├── lib <- Contains helper function and API connections
-├── index.html <- Entry Point
-├── README.md <- Developer Documentation
-├── package.json <- list of library used
-
-```
-
-### Deployment
-
-The project is deployed on vercel. You can access the web application here [Web App Link](https://spot-find.vercel.app)
+---
+Built by [Aman Nain](https://github.com/amannain122) · [LinkedIn](https://www.linkedin.com/in/amannain122)
